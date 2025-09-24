@@ -4,9 +4,11 @@ import { useTheme } from '../contexts/ThemeContext';
 
 interface HeaderProps {
   onMenuToggle: () => void;
+  onSearch?: (searchTerm: string) => void;
+  searchValue?: string;
 }
 
-export function Header({ onMenuToggle }: HeaderProps) {
+export function Header({ onMenuToggle, onSearch, searchValue }: HeaderProps) {
   const { isDark, toggleTheme } = useTheme();
 
   return (
@@ -23,16 +25,15 @@ export function Header({ onMenuToggle }: HeaderProps) {
         </div>
 
         <div className="flex items-center space-x-2">
-          {/* BUG 3: Search input missing proper event handling */}
+          {/* Fixed: Search input with proper event handling */}
           <div className="relative hidden md:block">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={16} />
             <input
               type="text"
               placeholder="Search tasks..."
+              value={searchValue || ''}
               className="pl-10 pr-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-              onChange={(e) => {
-                // Missing implementation - should connect to search functionality
-              }}
+              onChange={(e) => onSearch?.(e.target.value)}
             />
           </div>
 

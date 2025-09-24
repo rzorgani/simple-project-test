@@ -50,11 +50,15 @@ function AppContent() {
     updateTask(id, { status });
   };
 
+  const handleSearch = (searchTerm: string) => {
+    setFilters({ ...filters, search: searchTerm });
+  };
+
   const renderContent = () => {
     switch (currentView) {
       case 'dashboard':
         return <Dashboard taskStats={taskStats} />;
-      
+
       case 'tasks':
         return (
           <div className="space-y-6">
@@ -122,10 +126,14 @@ function AppContent() {
           currentView={currentView}
           onViewChange={setCurrentView}
         />
-        
+
         <div className="flex-1">
-          <Header onMenuToggle={() => setSidebarOpen(!sidebarOpen)} />
-          
+          <Header
+            onMenuToggle={() => setSidebarOpen(!sidebarOpen)}
+            onSearch={handleSearch}
+            searchValue={filters.search}
+          />
+
           <main className="p-6">
             {renderContent()}
           </main>

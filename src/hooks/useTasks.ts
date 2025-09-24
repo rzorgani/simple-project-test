@@ -79,8 +79,8 @@ export function useTasks() {
     setTasks(tasks.filter(task => task.id !== id));
   };
 
-  // BUG 2: Wrong calculation - should count completed tasks, not total tasks
-  const completedTasks = tasks.length;
+  // Fixed: Count only completed tasks
+  const completedTasks = tasks.filter(t => t.status === 'completed').length;
 
   const taskStats = {
     total: tasks.length,

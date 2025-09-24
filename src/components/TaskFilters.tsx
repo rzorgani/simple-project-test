@@ -67,10 +67,16 @@ export function TaskFilters({ filters, onFilterChange }: TaskFiltersProps) {
           <option value="completed">Completed</option>
         </select>
 
-        {/* BUG 7: Clear filters button not working */}
+        {/* Fixed: Clear filters button implementation */}
         <button
           onClick={() => {
-            // Missing implementation to reset filters
+            onFilterChange({
+              category: 'all',
+              priority: 'all',
+              status: 'all',
+              assignedTo: 'all',
+              search: ''
+            });
           }}
           className="px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-md hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
         >

@@ -11,8 +11,10 @@ interface DashboardProps {
 }
 
 export function Dashboard({ taskStats }: DashboardProps) {
-  // BUG 8: Wrong percentage calculation - division by zero not handled
-  const completionRate = (taskStats.completed / taskStats.total * 100).toFixed(1);
+  // Fixed: Handle division by zero for completion percentage
+  const completionRate = taskStats.total > 0
+    ? (taskStats.completed / taskStats.total * 100).toFixed(1)
+    : '0';
 
   const statCards = [
     {
@@ -84,7 +86,7 @@ export function Dashboard({ taskStats }: DashboardProps) {
               <span className="text-sm font-bold text-gray-900 dark:text-white">{completionRate}%</span>
             </div>
             <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-              <div 
+              <div
                 className="bg-blue-600 h-2 rounded-full transition-all duration-300"
                 style={{ width: `${completionRate}%` }}
               />

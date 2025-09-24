@@ -60,8 +60,8 @@ export function TaskCard({ task, onEdit, onDelete, onStatusChange }: TaskCardPro
 
       <div className="flex flex-wrap gap-1 mb-3">
         {task.tags.map((tag, index) => (
-          // BUG 5: Missing key prop for list items
-          <span className="inline-flex items-center px-2 py-1 rounded-full text-xs bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
+          // Fixed: Added key prop for list items
+          <span key={`${task.id}-${tag}-${index}`} className="inline-flex items-center px-2 py-1 rounded-full text-xs bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
             <Tag size={10} className="mr-1" />
             {tag}
           </span>
@@ -73,7 +73,7 @@ export function TaskCard({ task, onEdit, onDelete, onStatusChange }: TaskCardPro
           <span className={`px-2 py-1 rounded-full text-xs border ${getPriorityColor(task.priority)}`}>
             {task.priority}
           </span>
-          
+
           {task.assignedTo && (
             <div className="flex items-center space-x-1 text-sm text-gray-600 dark:text-gray-300">
               <User size={12} />
